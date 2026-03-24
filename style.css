@@ -1,0 +1,519 @@
+/* ========================================
+   全局样式与字体
+   ======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
+
+:root {
+    /* 色彩系统 - 优雅的纸质书籍风格 */
+    --color-paper: #f9f7f4;
+    --color-text-primary: #2c2c2c;
+    --color-text-secondary: #5a5a5a;
+    --color-accent: #8b7355;
+    --color-shadow: rgba(0, 0, 0, 0.1);
+    --color-shadow-deep: rgba(0, 0, 0, 0.2);
+
+    /* 字体系统 */
+    --font-serif-cn: 'Noto Serif SC', serif;
+    --font-serif-en: 'Cormorant Garamond', serif;
+
+    /* 排版系统 */
+    --line-height-base: 2;
+    --line-height-compact: 1.8;
+    --letter-spacing-wide: 0.1em;
+    --letter-spacing-normal: 0.05em;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-serif-cn);
+    background: linear-gradient(135deg, #e8e4df 0%, #f5f1ed 100%);
+    color: var(--color-text-primary);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 2000px;
+}
+
+/* ========================================
+   书籍容器
+   ======================================== */
+
+.book-container {
+    position: relative;
+    width: 80vw;
+    max-width: 900px;
+    height: 85vh;
+    max-height: 700px;
+    transform-style: preserve-3d;
+}
+
+/* ========================================
+   封面设计
+   ======================================== */
+
+.book-cover {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #2c2c2c 0%, #3d3d3d 100%);
+    border-radius: 8px;
+    box-shadow:
+        0 20px 60px var(--color-shadow-deep),
+        0 0 0 1px rgba(255,255,255,0.1) inset;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: rotateY(-180deg);
+    transition: all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+    backface-visibility: hidden;
+}
+
+.book-cover.active {
+    opacity: 1;
+    pointer-events: all;
+    transform: rotateY(0deg);
+}
+
+.cover-content {
+    text-align: center;
+    color: var(--color-paper);
+}
+
+.brand-title {
+    font-size: 3.5rem;
+    font-weight: 300;
+    letter-spacing: var(--letter-spacing-wide);
+    margin-bottom: 1rem;
+    font-family: var(--font-serif-cn);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    font-weight: 300;
+    letter-spacing: var(--letter-spacing-wide);
+    margin-bottom: 2rem;
+    opacity: 0.8;
+}
+
+.ornament {
+    font-size: 1.5rem;
+    margin: 2rem 0;
+    opacity: 0.5;
+}
+
+.tagline {
+    font-size: 1rem;
+    font-weight: 300;
+    letter-spacing: var(--letter-spacing-normal);
+    opacity: 0.7;
+    font-style: italic;
+}
+
+.start-hint {
+    position: absolute;
+    bottom: 3rem;
+    font-size: 0.9rem;
+    opacity: 0.5;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.7; }
+}
+
+/* ========================================
+   页面样式
+   ======================================== */
+
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+    transform: rotateY(-180deg);
+    transition: all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+    backface-visibility: hidden;
+}
+
+.page.active {
+    opacity: 1;
+    pointer-events: all;
+    transform: rotateY(0deg);
+}
+
+.page.exiting {
+    opacity: 0;
+    transform: rotateY(180deg);
+}
+
+.page-inner {
+    width: 100%;
+    height: 100%;
+    background: var(--color-paper);
+    border-radius: 8px;
+    box-shadow:
+        0 20px 60px var(--color-shadow-deep),
+        0 0 0 1px rgba(0,0,0,0.05) inset;
+    position: relative;
+    overflow: hidden;
+
+    /* 纸张质感 */
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(0,0,0,0.01) 2px,
+            rgba(0,0,0,0.01) 4px
+        );
+}
+
+/* ========================================
+   页面内容区域
+   ======================================== */
+
+.page-content {
+    width: 100%;
+    height: 100%;
+    padding: 4rem 6rem;
+}
+
+.scrollable {
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* 自定义滚动条 */
+.scrollable::-webkit-scrollbar {
+    width: 8px;
+}
+
+.scrollable::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.02);
+    border-radius: 4px;
+}
+
+.scrollable::-webkit-scrollbar-thumb {
+    background: var(--color-accent);
+    border-radius: 4px;
+    opacity: 0.5;
+}
+
+.scrollable::-webkit-scrollbar-thumb:hover {
+    background: #6d5a47;
+}
+
+/* ========================================
+   页眉
+   ======================================== */
+
+.page-header {
+    margin-bottom: 3rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.page-number {
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: var(--letter-spacing-wide);
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+}
+
+/* ========================================
+   章节内容排版
+   ======================================== */
+
+.chapter-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.chapter-content p {
+    font-size: 1.05rem;
+    line-height: var(--line-height-base);
+    margin-bottom: 1.5rem;
+    text-align: justify;
+    color: var(--color-text-primary);
+    letter-spacing: var(--letter-spacing-normal);
+}
+
+/* 首字下沉 */
+.drop-cap::first-letter {
+    float: left;
+    font-size: 3.5em;
+    line-height: 0.85;
+    margin: 0.1em 0.15em 0 0;
+    font-weight: 600;
+    color: var(--color-accent);
+}
+
+/* 强调段落 */
+.emphasis {
+    font-weight: 500;
+    color: #1a1a1a;
+    position: relative;
+    padding-left: 1.5rem;
+    border-left: 3px solid var(--color-accent);
+}
+
+/* 引用样式 */
+.pull-quote {
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.8;
+    text-align: center;
+    margin: 2.5rem 0;
+    padding: 2rem 3rem;
+    background: rgba(139, 115, 85, 0.05);
+    border-left: 4px solid var(--color-accent);
+    border-right: 4px solid var(--color-accent);
+    font-style: italic;
+}
+
+.quote {
+    font-style: italic;
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+    padding-left: 2rem;
+    border-left: 2px solid rgba(139, 115, 85, 0.3);
+}
+
+/* ========================================
+   特殊内容布局
+   ======================================== */
+
+.moment-list .moment {
+    margin: 1.5rem 0;
+    padding-left: 2rem;
+    position: relative;
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+.moment-list .moment::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+    font-size: 0.8rem;
+}
+
+.story-list .story-item {
+    margin: 1.8rem 0;
+    padding-left: 2.5rem;
+    position: relative;
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+.story-list .story-item::before {
+    content: '●';
+    position: absolute;
+    left: 0.5rem;
+    color: var(--color-accent);
+    font-size: 0.6rem;
+    top: 0.8rem;
+}
+
+.reference-list {
+    margin: 2rem 0;
+}
+
+.reference {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--color-text-secondary);
+    margin-bottom: 1.5rem;
+    padding-left: 1.5rem;
+    border-left: 2px solid rgba(139, 115, 85, 0.2);
+    font-style: italic;
+}
+
+.final-statement {
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-align: center;
+    margin-top: 3rem;
+    padding: 2rem;
+    background: rgba(139, 115, 85, 0.08);
+    border-radius: 4px;
+    line-height: 1.8;
+}
+
+/* ========================================
+   导航控制
+   ======================================== */
+
+.nav-controls {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    box-shadow: 0 4px 20px var(--color-shadow);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+
+.nav-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    color: var(--color-text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: var(--color-accent);
+    color: white;
+    transform: scale(1.1);
+}
+
+.nav-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: scale(1);
+}
+
+.nav-btn:disabled:hover {
+    background: transparent;
+    color: var(--color-text-primary);
+}
+
+.page-indicator {
+    font-family: var(--font-serif-cn);
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    letter-spacing: var(--letter-spacing-normal);
+    min-width: 100px;
+    text-align: center;
+}
+
+.current-page {
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+/* ========================================
+   响应式设计
+   ======================================== */
+
+@media (max-width: 768px) {
+    .book-container {
+        width: 95vw;
+        height: 90vh;
+    }
+
+    .page-content {
+        padding: 2rem 2.5rem;
+    }
+
+    .brand-title {
+        font-size: 2.5rem;
+    }
+
+    .chapter-content p {
+        font-size: 1rem;
+    }
+
+    .drop-cap::first-letter {
+        font-size: 3em;
+    }
+
+    .pull-quote {
+        font-size: 1.05rem;
+        padding: 1.5rem 2rem;
+    }
+
+    .nav-controls {
+        gap: 1rem;
+        padding: 0.6rem 1rem;
+    }
+
+    .nav-btn {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-content {
+        padding: 1.5rem 1.5rem;
+    }
+
+    .brand-title {
+        font-size: 2rem;
+    }
+
+    .chapter-content p {
+        font-size: 0.95rem;
+        line-height: 1.9;
+    }
+
+    .page-header {
+        margin-bottom: 2rem;
+    }
+}
+
+/* ========================================
+   动画效果
+   ======================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page.active .chapter-content > * {
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+.page.active .chapter-content > *:nth-child(1) { animation-delay: 0.1s; }
+.page.active .chapter-content > *:nth-child(2) { animation-delay: 0.15s; }
+.page.active .chapter-content > *:nth-child(3) { animation-delay: 0.2s; }
+.page.active .chapter-content > *:nth-child(4) { animation-delay: 0.25s; }
+.page.active .chapter-content > *:nth-child(5) { animation-delay: 0.3s; }
+.page.active .chapter-content > *:nth-child(6) { animation-delay: 0.35s; }
+.page.active .chapter-content > *:nth-child(7) { animation-delay: 0.4s; }
+.page.active .chapter-content > *:nth-child(8) { animation-delay: 0.45s; }
+
+/* 初始状态，防止闪烁 */
+.chapter-content > * {
+    opacity: 0;
+}
+
+.page.active .chapter-content > * {
+    opacity: 1;
+}
